@@ -44,5 +44,6 @@ public class Main {
 
         System.out.println("\n=== Журнал операций ===");
         library.printOperationLog();
+        /// ////////////////
     }
 }
