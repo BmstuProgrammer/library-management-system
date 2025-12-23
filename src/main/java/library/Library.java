@@ -170,6 +170,19 @@ public class Library {
                 }
                 return false;
             }
+            public boolean updateBook(int id, Book newData) {
+                for (int i = 0; i < books.size(); i++) {
+                    if (books.get(i).getId() == id) {
+                        Book oldBook = books.get(i);
+                        books.set(i, newData);
+                        operationLog.addEntry(OperationLog.OperationType.UPDATE_BOOK,
+                                String.format("Обновлена книга ID: %d. Старое: \"%s\", Новое: \"%s\"",
+                                        id, oldBook.getTitle(), newData.getTitle()));
+                        return true;
+                    }
+                }
+                return false;
+            }
 
             private List<LogEntry> entries;
 
