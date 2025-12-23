@@ -144,6 +144,21 @@ public class Library {
                             timestamp, type, description);
                 }
             }
+            public String getStatistics() {
+                int total = books.size();
+                int availableCount = 0;
+
+                for (Book book : books) {
+                    if (book.isAvailable()) {
+                        availableCount++;
+                    }
+                }
+
+                int borrowedCount = total - availableCount;
+
+                return String.format("Всего книг: %d | Доступно: %d | Выдано: %d",
+                        total, availableCount, borrowedCount);
+            }
 
             private List<LogEntry> entries;
 
