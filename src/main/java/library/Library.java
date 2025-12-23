@@ -159,6 +159,17 @@ public class Library {
                 return String.format("Всего книг: %d | Доступно: %d | Выдано: %d",
                         total, availableCount, borrowedCount);
             }
+            public boolean removeBook(int id) {
+                for (int i = 0; i < books.size(); i++) {
+                    if (books.get(i).getId() == id) {
+                        Book removedBook = books.remove(i);
+                        operationLog.addEntry(OperationLog.OperationType.REMOVE_BOOK,
+                                "Удалена книга ID: " + id + " - \"" + removedBook.getTitle() + "\"");
+                        return true;
+                    }
+                }
+                return false;
+            }
 
             private List<LogEntry> entries;
 
